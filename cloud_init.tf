@@ -65,24 +65,6 @@ data "cloudinit_config" "configure_freeipa" {
     # https://cloudinit.readthedocs.io/en/latest/explanation/format.html#mime-multi-part-archive
     content_type = "text/x-shellscript"
     content = templatefile(
-      "${path.module}/cloud-init/link-nessus-agent.py", {
-        nessus_agent_install_path = var.nessus_agent_install_path
-        nessus_groups             = join(",", var.nessus_groups)
-        nessus_hostname_key       = var.nessus_hostname_key
-        nessus_key_key            = var.nessus_key_key
-        nessus_port_key           = var.nessus_port_key
-        ssm_read_role_arn         = module.read_ssm_parameters.role.arn
-        # This is the region where the IPA instance is being created
-        ssm_region = data.aws_arn.subnet.region
-    })
-    filename = "link-nessus-agent.py"
-  }
-
-  part {
-    # Note that text/x-python is not supported here:
-    # https://cloudinit.readthedocs.io/en/latest/explanation/format.html#mime-multi-part-archive
-    content_type = "text/x-shellscript"
-    content = templatefile(
       "${path.module}/cloud-init/configure-falcon-sensor.py", {
         falcon_customer_id_key     = var.crowdstrike_falcon_sensor_customer_id_key
         falcon_sensor_install_path = var.crowdstrike_falcon_sensor_install_path
