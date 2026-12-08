@@ -1,5 +1,5 @@
 # Create a role that allows the reading of certain SSM parameters
-# necessary to link to the CDM Nessus/Tenable server
+# necessary to configure the CrowdStrike and Qualys agents.
 module "read_ssm_parameters" {
   source = "github.com/cisagov/ssm-read-role-tf-module"
 
@@ -14,9 +14,6 @@ module "read_ssm_parameters" {
   ssm_names = [
     var.crowdstrike_falcon_sensor_customer_id_key,
     var.crowdstrike_falcon_sensor_tags_key,
-    var.nessus_hostname_key,
-    var.nessus_key_key,
-    var.nessus_port_key,
     var.qualys_cloud_agent_activation_id_key,
     var.qualys_cloud_agent_customer_id_key,
     var.qualys_cloud_agent_server_uri_key,
